@@ -1,0 +1,31 @@
+.rtf-container {
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rtf-text {
+  width: 100%;
+  text-align: center;
+  word-break: break-word;
+  white-space: normal;
+  box-sizing: border-box;
+}
+
+.rtf-text--single {
+  white-space: nowrap;
+  word-break: normal;
+  overflow: hidden;
+}
+
+.rtf-text--multi {
+  white-space: normal;
+  word-break: break-word;
+}
+
+.rtf-text--break-all {
+  word-break: break-all;
+}

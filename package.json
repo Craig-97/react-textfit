@@ -1,0 +1,61 @@
+{
+  "name": "@craig-97/react-textfit",
+  "version": "1.0.0",
+  "description": "A React component that automatically scales text to fit within its container",
+  "author": "craig-97",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/craig-97/react-textfit"
+  },
+  "keywords": [
+    "react",
+    "textfit",
+    "text-fit",
+    "auto-size",
+    "responsive",
+    "typography",
+    "font-size"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./styles.css": "./dist/index.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "prepublishOnly": "npm run build"
+  },
+  "peerDependencies": {
+    "react": ">=19.2.3",
+    "react-dom": ">=19.2.3"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "tsup": "^8.5.1",
+    "typescript": "^5.9.3"
+  }
+}

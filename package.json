@@ -6,12 +6,12 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/craig-97/react-textfit.git"
+    "url": "git+https://github.com/Craig-97/react-textfit.git"
   },
   "bugs": {
-    "url": "https://github.com/craig-97/react-textfit/issues"
+    "url": "https://github.com/Craig-97/react-textfit/issues"
   },
-  "homepage": "https://github.com/craig-97/react-textfit#readme",
+  "homepage": "https://github.com/Craig-97/react-textfit#readme",
   "keywords": [
     "react",
     "textfit",

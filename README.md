@@ -1,5 +1,7 @@
 # @craig-97/react-textfit
 
+[![npm version](https://img.shields.io/npm/v/@craig-97/react-textfit)](https://www.npmjs.com/package/@craig-97/react-textfit)
+
 Shrinks text to fit its container in React, between a `min` and `max` font size, and fits it again whenever the space changes.
 
 ![A £1,250,000.00 balance in boxes 360, 240 and 150px wide. With plain CSS at 40px it's cut off in the two narrower boxes; TextFit fits it at 40, 36 and 22px.](docs/images/resizing.png)

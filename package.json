@@ -1,21 +1,28 @@
 {
   "name": "@craig-97/react-textfit",
   "version": "1.0.0",
-  "description": "A React component that automatically scales text to fit within its container",
-  "author": "craig-97",
+  "description": "Fits text to its container in React: long numbers, localised strings and changing screen sizes, with grouped sizing, shrink-wrapped boxes and stable sizes for count-ups.",
+  "author": "Craig Baxter",
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/craig-97/react-textfit"
+    "url": "git+https://github.com/craig-97/react-textfit.git"
   },
+  "bugs": {
+    "url": "https://github.com/craig-97/react-textfit/issues"
+  },
+  "homepage": "https://github.com/craig-97/react-textfit#readme",
   "keywords": [
     "react",
     "textfit",
     "text-fit",
+    "fit-text",
     "auto-size",
+    "font-size",
     "responsive",
     "typography",
-    "font-size"
+    "localisation",
+    "i18n"
   ],
   "type": "module",
   "main": "./dist/index.cjs",
@@ -32,30 +39,46 @@
         "default": "./dist/index.cjs"
       }
     },
-    "./styles.css": "./dist/index.css"
+    "./package.json": "./package.json"
   },
   "files": [
     "dist"
   ],
-  "sideEffects": [
-    "**/*.css"
-  ],
+  "sideEffects": true,
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
-    "prepublishOnly": "npm run build"
+    "test": "vitest",
+    "test:run": "vitest run",
+    "ts-compile": "tsc --noEmit",
+    "lint": "eslint . --max-warnings=0",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "prepublishOnly": "npm run ts-compile && npm run lint && npm run test:run && npm run build"
   },
   "peerDependencies": {
-    "react": ">=19.2.3",
-    "react-dom": ">=19.2.3"
+    "react": "^18.0.0 || ^19.0.0"
   },
-  "dependencies": {},
   "devDependencies": {
-    "@types/react": "^19.2.7",
-    "@types/react-dom": "^19.2.3",
-    "react": "^19.2.3",
-    "react-dom": "^19.2.3",
+    "@eslint/js": "^9.39.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^17.14.0",
+    "jsdom": "^25.0.1",
+    "prettier": "^3.10.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "tsup": "^8.5.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^4.1.12"
   }
 }

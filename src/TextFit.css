@@ -1,31 +1,78 @@
-.rtf-container {
+/*
+ * Every selector is wrapped in :where(), which has no specificity, so any of the app's own CSS that
+ * targets these classes (or `className` / `containerClassName`) wins over it, whatever order the
+ * styles load in. Tweak alignment, wrapping and line height with the custom properties below.
+ */
+:where(.rtf) {
+  position: relative;
   width: 100%;
-  height: auto;
+  height: 100%;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
+  line-height: var(--textfit-container-line-height, normal);
 }
 
-.rtf-text {
+:where(.rtf--width-only) {
+  height: auto;
+}
+
+/*
+ * The hidden full-size copy (__sizer) and the text share one grid cell. The copy sets the cell's
+ * width; the text fills it, so the container's width never follows the text's fitted size.
+ */
+:where(.rtf--shrink-wrap) {
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  align-items: center;
+}
+
+:where(.rtf--shrink-wrap > *) {
+  grid-area: 1 / 1;
+  min-width: 0;
+}
+
+:where(.rtf__sizer) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+:where(.rtf__text) {
   width: 100%;
-  text-align: center;
-  word-break: break-word;
-  white-space: normal;
+  text-align: var(--textfit-text-align, center);
+  /* `pre-line` keeps the text's own line breaks. */
+  white-space: var(--textfit-white-space, normal);
   box-sizing: border-box;
 }
 
-.rtf-text--single {
+:where(.rtf__text--single) {
   white-space: nowrap;
   word-break: normal;
   overflow: hidden;
 }
 
-.rtf-text--multi {
-  white-space: normal;
-  word-break: break-word;
+:where(.rtf__text--break-all) {
+  word-break: break-all;
 }
 
-.rtf-text--break-all {
-  word-break: break-all;
+/*
+ * The real, visible text when there's a __measure sibling setting the container's size instead of
+ * this one: laid over it, so both take up the same box.
+ */
+:where(.rtf__text--overlay) {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/*
+ * Stays in the flow (unlike __text--overlay above), so a `width: auto` container still hugs it.
+ * It's just invisible.
+ */
+:where(.rtf__measure) {
+  visibility: hidden;
+  pointer-events: none;
 }

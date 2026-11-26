@@ -1,2 +1,4 @@
-export { TextFit } from "./TextFit";
-export type { TextFitProps } from "./TextFit";
+import './TextFit.css';
+
+export { TextFit, type TextFitMode, type TextFitProps } from './TextFit';
+export { TextFitGroupProvider, type TextFitGroupProviderProps } from './TextFitGroup';

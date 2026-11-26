@@ -2,7 +2,13 @@
 
 Shrinks text to fit its container in React, between a `min` and `max` font size, and fits it again whenever the space changes.
 
+![A £1,250,000.00 balance in boxes 360, 240 and 150px wide. With plain CSS at 40px it's cut off in the two narrower boxes; TextFit fits it at 40, 36 and 22px.](docs/images/resizing.png)
+
+_In every example, a dashed outline marks the box the text is fitted to, and each caption gives the size TextFit chose. The images are screenshots of the real component; `npm run screenshots` regenerates them._
+
 It's built for the cases that break simpler fitters: long numbers (balances, stakes, multipliers), strings that are three times longer in another language, screens that resize or rotate, rows of buttons whose labels should all match, and values that count up without the text jumping around in size.
+
+![A "Place bet" button in English, German, Portuguese and Greek. With plain CSS the three translations run off the button; TextFit wraps them onto two lines and fits them at 17px.](docs/images/localisation.png)
 
 - Single-line or wrapping text, fitted to both width and height (or width only)
 - Fits again when the container resizes, the text changes, `max` changes, or a web font finishes loading
@@ -34,6 +40,10 @@ const Balance = ({ amount }: { amount: string }) => (
   </div>
 );
 ```
+
+`mode='single'` keeps the text on one line, `mode='multi'` (the default) lets it wrap, and `widthOnly` fits the width but lets the box grow taller:
+
+![One sentence in the same box: tiny on one line in single mode, wrapped over three lines in multi mode, and much larger with widthOnly, where the box grows to five lines tall.](docs/images/modes.png)
 
 ### Which prop do I need?
 
@@ -85,6 +95,8 @@ import { TextFit, TextFitGroupProvider } from '@craig-97/react-textfit';
 </TextFitGroupProvider>;
 ```
 
+![Quick-stake buttons 1, 5, 25, 100 and 1,000. Fitted on their own they range from 30px down to 18px; with groupId all five are 18px.](docs/images/group.png)
+
 One provider can hold any number of groups. Only grouped `TextFit`s re-render when a group's size changes.
 
 ## Shrink-wrapped boxes
@@ -104,6 +116,8 @@ Text that changes while it's shown would normally be fitted again on every chang
   {formatMoney(current)}
 </TextFit>
 ```
+
+![Three frames of a count-up: £0.00, £842.10 and £12,500.00. Fitted to each frame, the text drops from 42px to 32px at the end; with measureChildren every frame is 32px.](docs/images/count-up.png)
 
 This only works if `children` is never wider than `measureChildren`, so use an easing that doesn't overshoot the target.
 
@@ -152,6 +166,7 @@ npm run ts-compile   # TypeScript
 npm run lint         # ESLint, zero warnings
 npm run format       # Prettier
 npm run build        # ESM, CommonJS and type declarations into dist/
+npm run screenshots  # Regenerate the README images in docs/images, using your installed Chrome
 ```
 
 ## Releasing

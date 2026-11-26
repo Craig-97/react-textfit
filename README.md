@@ -171,7 +171,11 @@ npm run screenshots  # Regenerate the README images in docs/images, using your i
 
 ## Releasing
 
-Create a GitHub release with a tag like `v1.2.0`. The publish workflow checks that the tag matches the version in `package.json`, runs the checks, and publishes to npm. It needs an `NPM_TOKEN` secret in the repository.
+1. Update `version` in `package.json`, commit and push.
+2. Create a GitHub release with a matching tag, such as `v1.2.0`. The publish workflow checks the tag matches `package.json`, runs the checks, and stages the release on npm with `npm stage publish`.
+3. Approve it on npmjs.com, under the package's **Staged Packages** tab, or with `npm stage approve <stage-id>`. Approving asks for 2FA, and the version only goes live once it's approved.
+
+The workflow needs an `NPM_TOKEN` secret: an npm granular access token with **Read and write (stage only)** permission.
 
 ## Licence
 

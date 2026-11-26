@@ -1,5 +1,7 @@
 name: Publish
 
+# Stages the release on npm. It goes live once a maintainer approves it, with 2FA, on npmjs.com
+# (Staged Packages tab) or with `npm stage approve <stage-id>`.
 on:
   release:
     types: [published]
@@ -24,8 +26,13 @@ jobs:
             echo "Release tag ${{ github.event.release.tag_name }} doesn't match package.json ($version)"
             exit 1
           fi
+      # Staged publishing needs npm 11.15.0 or later.
+      - run: npm install --global npm@11
       - run: npm ci
-      # prepublishOnly runs the type check, lint, tests and build.
-      - run: npm publish --provenance
+      - run: npm run ts-compile
+      - run: npm run lint
+      - run: npm run test:run
+      - run: npm run build
+      - run: npm stage publish --provenance --access public
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

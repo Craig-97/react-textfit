@@ -4,6 +4,8 @@
 
 Shrinks text to fit its container in React, between a `min` and `max` font size, and fits it again whenever the space changes.
 
+**[Live demo](https://craig-97.github.io/react-textfit/)**: every feature as an interactive story you can resize and edit.
+
 ![A £1,250,000.00 balance in boxes 360, 240 and 150px wide. With plain CSS at 40px it's cut off in the two narrower boxes; TextFit fits it at 40, 36 and 22px.](docs/images/resizing.png)
 
 _In every example, a dashed outline marks the box the text is fitted to, and each caption gives the size TextFit chose. The images are screenshots of the real component; `npm run screenshots` regenerates them._
@@ -169,6 +171,7 @@ npm run lint         # ESLint, zero warnings
 npm run format       # Prettier
 npm run build        # ESM, CommonJS and type declarations into dist/
 npm run screenshots  # Regenerate the README images in docs/images, using your installed Chrome
+npm run storybook    # The demo site, at http://localhost:6006; it deploys to GitHub Pages from main
 ```
 
 ## Releasing

@@ -1,0 +1,49 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title='Introduction' />
+
+# react-textfit
+
+Shrinks text to fit its container in React, between a `min` and `max` font size, and fits it again whenever the space changes.
+
+Every story in the sidebar is the real component, and most have controls below the canvas: change the text, the sizes or the box's width and watch it fit again. Resize the browser window too, since TextFit fits again whenever its box resizes. The **Docs** page under TextFit lists every prop.
+
+## Install
+
+```bash
+npm install @craig-97/react-textfit
+```
+
+The styles are added to the page when you import the package, so there's no stylesheet to load. It works with React 18 and 19.
+
+## Usage
+
+`TextFit` fills its parent, so give the parent a size:
+
+```tsx
+import { TextFit } from '@craig-97/react-textfit';
+
+const Balance = ({ amount }: { amount: string }) => (
+  <div style={{ width: 160, height: 40 }}>
+    <TextFit mode='single' min={10} max={32}>
+      {amount}
+    </TextFit>
+  </div>
+);
+```
+
+`mode='single'` keeps the text on one line, and `mode='multi'` (the default) lets it wrap.
+
+## Which story do I need?
+
+If your text…
+
+- **Sits in a box of a set size:** just `min`, `max` and `mode`. See Single Line and Multi Line.
+- **Can make its box taller, but not wider (a headline):** `widthOnly`. See Width Only.
+- **Is one long word, or text with no spaces:** `breakAll`. See Break All.
+- **Is in a box as wide as its text (a pill, a label beside a control):** `shrinkWrap`, single line only. See Shrink Wrap.
+- **Should fit again when something outside its box resizes, though its box doesn't:** `watchRef`. See Watch Ref.
+- **Changes while shown, but its size mustn't (a count-up, a timer):** `measureChildren`. See Measure Children.
+- **Should match other texts' size (a row of buttons):** `groupId` in a `TextFitGroupProvider`. See Group.
+
+The [README on GitHub](https://github.com/Craig-97/react-textfit#readme) covers styling, testing and how the fitting works.

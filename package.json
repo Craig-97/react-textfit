@@ -1,6 +1,6 @@
 {
   "name": "@craig-97/react-textfit",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Fits text to its container in React: long numbers, localised strings and changing screen sizes, with grouped sizing, shrink-wrapped boxes and stable sizes for count-ups.",
   "author": "Craig Baxter",
   "license": "MIT",
